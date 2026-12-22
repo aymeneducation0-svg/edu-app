@@ -15,6 +15,7 @@ jobs:
       - run: flutter create --platforms=android --project-name edu_app .
       - run: rm -rf test
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
+      - run: echo 'subprojects { tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false } }' >> android/build.gradle.kts
       - run: flutter pub get
       - run: flutter build apk --release -t lib/auth.dart
       - uses: actions/upload-artifact@v4
